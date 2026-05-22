@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volta ao Mundo 2026 · Roteiro de Viagem</title>
+  <style>
+    :root {
+      --sky: #0ea5e9;
+      --ocean: #0369a1;
+      --deep: #0c1445;
+      --gold: #f59e0b;
+      --coral: #f97316;
+      --mint: #10b981;
+      --sand: #fef3c7;
+      --white: #ffffff;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-600: #475569;
+      --gray-800: #1e293b;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--gray-100);
+      color: var(--gray-800);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0c1445 0%, #0369a1 50%, #0ea5e9 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-badge {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      backdrop-filter: blur(8px);
+      color: white;
+      padding: 0.4rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 8vw, 5.5rem);
+      font-weight: 900;
+      color: white;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.2rem;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: rgba(255,255,255,0.8);
+      max-width: 600px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 3rem;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat .number {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+    }
+
+    .hero-stat .label {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.65);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 0.25rem;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--deep);
+      padding: 0.9rem 2.2rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+      box-shadow: 0 8px 30px rgba(245,158,11,0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(245,158,11,0.5);
+    }
+
+    .hero-route {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .route-city {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .route-arrow {
+      color: var(--gold);
+      font-size: 0.9rem;
+    }
+
+    /* ── SECTION WRAPPER ── */
+    .section {
+      padding: 5rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 900;
+      color: var(--deep);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      color: var(--gray-600);
+      font-size: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    /* ── OVERVIEW TABLE ── */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-bottom: 4rem;
+    }
+
+    .overview-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.4rem 1rem;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      border-top: 4px solid var(--sky);
+      transition: transform 0.2s;
+    }
+
+    .overview-card:hover { transform: translateY(-4px); }
+
+    .overview-card .flag { font-size: 2rem; margin-bottom: 0.5rem; display: block; }
+    .overview-card .city { font-weight: 800; font-size: 1rem; color: var(--deep); }
+    .overview-card .dates { font-size: 0.75rem; color: var(--gray-600); margin-top: 0.2rem; }
+    .overview-card .days {
+      margin-top: 0.6rem;
+      background: var(--sand);
+      color: var(--coral);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    /* ── TIMELINE ── */
+    .timeline {
+      position: relative;
+      padding-left: 2.5rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.65rem;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--sky), var(--mint), var(--coral));
+      border-radius: 3px;
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 3rem;
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: -2.5rem;
+      top: 0.15rem;
+      width: 1.4rem;
+      height: 1.4rem;
+      border-radius: 50%;
+      background: white;
+      border: 3px solid var(--sky);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 900;
+      color: var(--ocean);
+      box-shadow: 0 0 0 4px var(--gray-100);
+      z-index: 2;
+    }
+
+    /* ── DESTINATION CARDS ── */
+    .dest-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      margin-bottom: 2.5rem;
+      transition: box-shadow 0.2s;
+    }
+
+    .dest-card:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.13); }
+
+    .dest-header {
+      padding: 2rem 2rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .dest-flag-name {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .dest-flag { font-size: 2.8rem; line-height: 1; }
+
+    .dest-name {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--deep);
+      letter-spacing: -0.02em;
+    }
+
+    .dest-country {
+      font-size: 0.85rem;
+      color: var(--gray-600);
+      margin-top: 0.1rem;
+    }
+
+    .dest-meta {
+      text-align: right;
+    }
+
+    .dest-dates {
+      font-size: 0.85rem;
+      color: var(--gray-600);
+      font-weight: 600;
+    }
+
+    .dest-duration {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--sky);
+    }
+
+    .dest-body { padding: 0 2rem 2rem; }
+
+    .dest-divider {
+      height: 1px;
+      background: var(--gray-200);
+      margin-bottom: 1.5rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tag {
+      background: var(--gray-100);
+      color: var(--gray-600);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .tag.hot { background: #fff7ed; color: var(--coral); }
+    .tag.blue { background: #eff6ff; color: var(--ocean); }
+    .tag.green { background: #f0fdf4; color: var(--mint); }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .highlight-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.8rem;
+      background: var(--gray-100);
+      border-radius: 12px;
+      font-size: 0.88rem;
+    }
+
+    .highlight-item .icon {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 0.05rem;
+    }
+
+    .highlight-item strong {
+      display: block;
+      color: var(--deep);
+      font-weight: 700;
+    }
+
+    .highlight-item span {
+      color: var(--gray-600);
+      font-size: 0.8rem;
+    }
+
+    /* day-by-day table */
+    .day-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      margin-top: 1rem;
+    }
+
+    .day-table th {
+      background: var(--deep);
+      color: white;
+      padding: 0.6rem 1rem;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+    }
+
+    .day-table th:first-child { border-radius: 8px 0 0 0; }
+    .day-table th:last-child { border-radius: 0 8px 0 0; }
+
+    .day-table td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--gray-200);
+      vertical-align: top;
+    }
+
+    .day-table tr:last-child td { border-bottom: none; }
+    .day-table tr:hover td { background: var(--gray-100); }
+
+    .day-table td:first-child {
+      font-weight: 700;
+      color: var(--sky);
+      white-space: nowrap;
+      width: 100px;
+    }
+
+    /* ── TIPS ── */
+    .tips-bg {
+      background: var(--deep);
+      padding: 5rem 1.5rem;
+    }
+
+    .tips-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .tips-inner .section-title { color: white; }
+    .tips-inner .section-sub { color: rgba(255,255,255,0.55); }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .tip-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .tip-card .tip-icon { font-size: 2rem; margin-bottom: 0.7rem; }
+    .tip-card h3 { color: var(--gold); font-size: 1rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .tip-card p { color: rgba(255,255,255,0.7); font-size: 0.85rem; line-height: 1.6; }
+
+    /* ── BUDGET ── */
+    .budget-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .budget-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      border-left: 4px solid var(--sky);
+    }
+
+    .budget-card .category {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gray-600);
+      font-weight: 600;
+    }
+
+    .budget-card .amount {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--deep);
+      margin-top: 0.3rem;
+    }
+
+    .budget-total {
+      background: linear-gradient(135deg, var(--deep), var(--ocean));
+      color: white;
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 1.5rem;
+      box-shadow: 0 8px 30px rgba(3,105,161,0.3);
+    }
+
+    .budget-total .label { font-size: 0.9rem; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.1em; }
+    .budget-total .total-amount { font-size: 2.5rem; font-weight: 900; color: var(--gold); margin-top: 0.3rem; }
+    .budget-total .note { font-size: 0.78rem; opacity: 0.55; margin-top: 0.4rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #070d24;
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.8rem;
+    }
+
+    footer strong { color: rgba(255,255,255,0.7); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(12,20,69,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 2rem;
+    }
+
+    .nav-logo {
+      color: white;
+      font-weight: 900;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .dest-header { flex-direction: column; }
+      .dest-meta { text-align: left; }
+    }
+
+    /* ── FLIGHT BADGE ── */
+    .flight-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(90deg, #eff6ff, #f0fdf4);
+      border: 1px solid var(--gray-200);
+      border-radius: 999px;
+      padding: 0.4rem 1rem;
+      font-size: 0.82rem;
+      color: var(--ocean);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 5.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.4);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">VIAGEM <span>2026</span></a>
+  <ul class="nav-links">
+    <li><a href="#roteiro">Roteiro</a></li>
+    <li><a href="#destinos">Destinos</a></li>
+    <li><a href="#dicas">Dicas</a></li>
+    <li><a href="#orcamento">Orçamento</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">✈ Volta ao Mundo · Julho — Agosto 2026</div>
+  <h1>6 países.<br /><span>47 dias.</span><br />Uma vida de memórias.</h1>
+  <p>De São Paulo até San Francisco, Melbourne, Sydney, Seoul e Shenzhen — e de volta para casa com histórias que duram pra sempre.</p>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="number">6</span>
+      <span class="label">Países</span>
+    </div>
+    <div class="hero-stat">
+      <span class="number">7</span>
+      <span class="label">Cidades</span>
+    </div>
+    <div class="hero-stat">
+      <span class="number">47</span>
+      <span class="label">Dias</span>
+    </div>
+    <div class="hero-stat">
+      <span class="number">~60k</span>
+      <span class="label">km voados</span>
+    </div>
+  </div>
+
+  <a href="#roteiro" class="btn-primary">Ver o roteiro completo</a>
+
+  <div class="scroll-hint">↓ Role para descobrir</div>
+
+  <div class="hero-route">
+    <span class="route-city">São Paulo</span>
+    <span class="route-arrow">→</span>
+    <span class="route-city">San Francisco</span>
+    <span class="route-arrow">→</span>
+    <span class="route-city">Melbourne</span>
+    <span class="route-arrow">→</span>
+    <span class="route-city">Sydney</span>
+    <span class="route-arrow">→</span>
+    <span class="route-city">Seoul</span>
+    <span class="route-arrow">→</span>
+    <span class="route-city">Shenzhen</span>
+    <span class="route-arrow">→</span>
+    <span class="route-city">São Paulo</span>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<div id="roteiro">
+  <div class="section">
+    <h2 class="section-title">Visão geral do roteiro</h2>
+    <p class="section-sub">Partida em 12 de julho · Retorno em 27 de agosto</p>
+
+    <div class="overview-grid">
+      <div class="overview-card">
+        <span class="flag">🇺🇸</span>
+        <div class="city">San Francisco</div>
+        <div class="dates">12 – 15 jul</div>
+        <span class="days">4 dias</span>
+      </div>
+      <div class="overview-card">
+        <span class="flag">🇦🇺</span>
+        <div class="city">Melbourne</div>
+        <div class="dates">17 – 28 jul</div>
+        <span class="days">11 dias</span>
+      </div>
+      <div class="overview-card">
+        <span class="flag">🇦🇺</span>
+        <div class="city">Sydney</div>
+        <div class="dates">28 – 31 jul</div>
+        <span class="days">3 dias</span>
+      </div>
+      <div class="overview-card">
+        <span class="flag">🇰🇷</span>
+        <div class="city">Seoul</div>
+        <div class="dates">31 jul – 07 ago</div>
+        <span class="days">7 dias</span>
+      </div>
+      <div class="overview-card">
+        <span class="flag">🇨🇳</span>
+        <div class="city">Shenzhen</div>
+        <div class="dates">07 – 27 ago</div>
+        <span class="days">20 dias</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DESTINATIONS -->
+<div id="destinos" style="background: white; padding: 1rem 0;">
+  <div class="section">
+    <h2 class="section-title">Destinos</h2>
+    <p class="section-sub">Tudo o que ver, fazer e explorar em cada cidade</p>
+
+    <!-- SAN FRANCISCO -->
+    <div class="dest-card">
+      <div class="dest-header">
+        <div class="dest-flag-name">
+          <div class="dest-flag">🇺🇸</div>
+          <div>
+            <div class="dest-name">San Francisco</div>
+            <div class="dest-country">Estados Unidos · Califórnia</div>
+          </div>
+        </div>
+        <div class="dest-meta">
+          <div class="dest-dates">12 – 15 de julho</div>
+          <div class="dest-duration">4 dias</div>
+        </div>
+      </div>
+      <div class="dest-body">
+        <div class="dest-divider"></div>
+        <div class="flight-badge">✈ GRU → SFO &nbsp;|&nbsp; ~10h30 de voo</div>
+        <div class="tags">
+          <span class="tag blue">Cultura</span>
+          <span class="tag blue">Gastronomia</span>
+          <span class="tag green">Natureza</span>
+          <span class="tag">Tecnologia</span>
+        </div>
+        <div class="highlights">
+          <div class="highlight-item">
+            <span class="icon">🌉</span>
+            <div>
+              <strong>Golden Gate Bridge</strong>
+              <span>Vista do Marin Headlands ou caminhada pela ponte</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="icon">🏝️</span>
+            <div>
+              <strong>Alcatraz</strong>
+              <span>Reserve ingressos com antecedência — esgota rápido</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="icon">🦞</span>
+            <div>
+              <strong>Fisherman's Wharf</strong>
+              <span>Frutos do mar, leões-marinhos no Pier 39</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="icon">🥟</span>
+            <div>
+              <strong>Chinatown</strong>
+              <span>A mais antiga dos EUA, cheia de sabores autênticos</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="icon">🌲</span>
+            <div>
+              <strong>Muir Woods</strong>
+              <span>Sequoias gigantes a 30 min de carro — passeio de meio dia</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="icon">🎨</span>
+            <div>
+              <strong>Mission District</strong>
+              <span>Street art, burritos autênticos e cultura latina</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MELBOURNE -->
+    <div class="dest-card">
+      <div class="dest-header">
+        <div class="dest-flag-name">
+          <div class="dest-flag">🇦🇺</div>
+          <div>
+            <div class="dest-name">Melbourne</div>
+            <div class="dest-country">Austrália · Victoria</div>
+          </div>
+        </div>
+        <div class="dest-meta">
+          <div class="dest-dates">17 – 28 de julho</div>
+          <div class="dest-duration">11 dias</div>
+        </div>
+      </div>
+      <div class="dest-body">
+        <div class="dest-divider"></div>
+        <div class="flight-badge">✈ SFO → MEL &nbsp;|&nbsp; ~15h30 · cruzando a linha de data</div>
+        <div class="tags">
+          <span class="tag green">Natureza</span>
+          <span class="tag blue">Arte & Cultura</span>
+          <span class="tag hot">Gastronomia</span>
+          <span class="tag">Vida noturna</span>
+          <span class="tag green">Vida selvagem</span>
+        </div>
+
+        <p style="font-size:0.85rem; color:var(--gray-600); margin-bottom:1rem; background:#fff7ed; padding:0.7rem 1rem; border-radius:8px; border-left: 3px solid var(--coral);">
+          🧥 Julho em Melbourne = inverno australiano (~10–15°C). Leve casaco e camadas!
+        </p>
+
+        <table class="day-table">
+          <thead>
+            <tr>
+              <th>Período</th>
+              <th>O que fazer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>17–21 jul</td>
+              <td>Queen Victoria Market · Federation Square · NGV · Southbank · St Kilda Beach · Fitzroy & Brunswick Street</td>
+            </tr>
+            <tr>
+              <td>22 jul</td>
+              <td>🚗 Great Ocean Road (dia inteiro) — 12 Apóstolos, penhascos, coalas</td>
+            </tr>
+            <tr>
+              <td>23 jul</td>
+              <td>🍷 Yarra Valley — vinícolas & Healesville Sanctuary (cangurus, coalas)</td>
+            </tr>
+            <tr>
+              <td>24 jul</td>
+              <td>🌲 Dandenong Ranges — florestas de eucaliptos, trem turístico Puffing Billy</td>
+            </tr>
+            <tr>
+              <td>25–26 jul</td>
+              <td>Collingwood, Northcote, CBD e Melbourne Cricket Ground</td>
+            </tr>
+            <tr>
+              <td>27 jul</td>
+              <td>🐧 Phillip Island (tarde/noite) — desfile dos pinguins ao pôr do sol</td>
+            </tr>
+            <tr>
+              <td>28 jul</td>
+              <td>Manhã livre · voo para Sydney ao meio-dia</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SYDNEY -->
+    <div class="dest-card">
+      <div class="dest-header">
+        <div class="dest-flag-name">
+          <div class="dest-flag">🇦🇺</div>
+          <div>
+            <div class="dest-name">Sydney</div>
+            <div class="dest-country">Austrália · Nova Gales do Sul</div>
+          </div>
+        </div>
+        <div class="dest-meta">
+          <div class="dest-dates">28 – 31 de julho</div>
+          <div class="dest-duration">3 dias</div>
+        </div>
+      </div>
+      <div class="dest-body">
+        <div class="dest-divider"></div>
+        <div class="flight-badge">✈ MEL → SYD &nbsp;|&nbsp; ~1h30 de voo</div>
+        <div class="tags">
+          <span class="tag blue">Ícones mundiais</span>
+          <span class="tag green">Praias</span>
+          <span class="tag hot">Passeios</span>
+        </div>
+        <div class="highlights">
+          <div class="highlight-item">
+            <span class="icon">🎭</span>
+            <div>
+              <strong>Opera House</strong>
+              <span>Tour guiado ou assistir a um espetáculo ao vivo</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="icon">🌉</span>
+            <div>
+              <strong>Harbour Bridge</strong>
+              <span>BridgeClimb ao pôr do sol — experiência única</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="icon">🏖️</span>
+            <div>
+              <strong>Bondi Beach</strong>
+              <span>+ Trilha costeira Bondi to Coogee (6 km, vistas incríveis)</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="icon">⛵</span>
+            <div>
+              <strong>Manly Beach</strong>
+              <span>Ferry de 30 min do Circular Quay com vista da cidade</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="icon">🏛️</span>
+            <div>
+              <strong>The Rocks</strong>
+              <span>Bairro histórico e mercado de fim de semana</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="icon">🐠</span>
+            <div>
+              <strong>Darling Harbour</strong>
+              <span>Aquário SEA LIFE, museus e restaurantes à beira d'água</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEOUL -->
+    <div class="dest-card">
+      <div class="dest-header">
+        <div class="dest-flag-name">
+          <div class="dest-flag">🇰🇷</div>
+          <div>
+            <div class="dest-name">Seoul</div>
+            <div class="dest-country">Coreia do Sul</div>
+          </div>
+        </div>
+        <div class="dest-meta">
+          <div class="dest-dates">31 jul – 07 ago</div>
+          <div class="dest-duration">7 dias</div>
+        </div>
+      </div>
+      <div class="dest-body">
+        <div class="dest-divider"></div>
+        <div class="flight-badge">✈ SYD → ICN &nbsp;|&nbsp; ~10h30 de voo</div>
+        <div class="tags">
+          <span class="tag blue">História</span>
+          <span class="tag hot">K-Food</span>
+          <span class="tag green">Natureza</span>
+          <span class="tag">K-Culture</span>
+          <span class="tag blue">Compras</span>
+        </div>
+        <table class="day-table">
+          <thead>
+            <tr><th>Dia</th><th>Roteiro</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Dia 1</td><td>Gyeongbokgung Palace · Bukchon Hanok Village · Insadong</td></tr>
+            <tr><td>Dia 2</td><td>Myeongdong (compras & street food) · N Seoul Tower (vista noturna)</td></tr>
+            <tr><td>Dia 3</td><td>Hongdae (cultura jovem, arte de rua) · Sinchon</td></tr>
+            <tr><td>Dia 4</td><td>🚌 Tour DMZ — Zona Desmilitarizada (reservar com antecedência!)</td></tr>
+            <tr><td>Dia 5</td><td>Dongdaemun Design Plaza (DDP) · mercados noturnos</td></tr>
+            <tr><td>Dia 6</td><td>Itaewon · Yongsan · Hangang Park ao pôr do sol</td></tr>
+            <tr><td>Dia 7</td><td>COEX Aquarium · Gangnam · Starfield Library</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:1rem; font-size:0.83rem; background:#f0fdf4; padding:0.7rem 1rem; border-radius:8px; color:var(--gray-600); border-left:3px solid var(--mint);">
+          🍽️ Experimente: bibimbap, tteokbokki, Korean BBQ e chimaek (frango frito + cerveja) &nbsp;|&nbsp; 🗺️ Use Naver Maps — muito superior ao Google em Seoul
+        </p>
+      </div>
+    </div>
+
+    <!-- SHENZHEN -->
+    <div class="dest-card">
+      <div class="dest-header">
+        <div class="dest-flag-name">
+          <div class="dest-flag">🇨🇳</div>
+          <div>
+            <div class="dest-name">Shenzhen</div>
+            <div class="dest-country">China · Guangdong</div>
+          </div>
+        </div>
+        <div class="dest-meta">
+          <div class="dest-dates">07 – 27 de agosto</div>
+          <div class="dest-duration">20 dias</div>
+        </div>
+      </div>
+      <div class="dest-body">
+        <div class="dest-divider"></div>
+        <div class="flight-badge">✈ ICN → SZX &nbsp;|&nbsp; ~3h30 de voo</div>
+        <div class="tags">
+          <span class="tag hot">Tecnologia</span>
+          <span class="tag blue">Arte & Design</span>
+          <span class="tag green">Natureza</span>
+          <span class="tag">Excursões</span>
+          <span class="tag hot">Gastronomia</span>
+        </div>
+
+        <p style="font-size:0.85rem; color:var(--gray-600); margin-bottom:1rem; background:#fff7ed; padding:0.7rem 1rem; border-radius:8px; border-left: 3px solid var(--coral);">
+          ⚠️ Brasileiros precisam de <strong>visto para a China</strong>. Solicite com pelo menos 3 semanas de antecedência. Configure também <strong>WeChat Pay</strong> — cartões estrangeiros têm aceitação limitada.
+        </p>
+
+        <div class="highlights">
+          <div class="highlight-item">
+            <span class="icon">🏙️</span>
+            <div>
+              <strong>OCT Loft</strong>
+              <span>Zona criativa, galerias de arte e design</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="icon">📱</span>
+            <div>
+              <strong>Huaqiangbei</strong>
+              <span>Maior mercado de eletrônicos do mundo</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="icon">🏔️</span>
+            <div>
+              <strong>Lianhua Mountain</strong>
+              <span>Vista panorâmica 360° de Shenzhen</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="icon">🌊</span>
+            <div>
+              <strong>Shenzhen Bay Park</strong>
+              <span>Orla deslumbrante, especialmente ao pôr do sol</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="icon">🗺️</span>
+            <div>
+              <strong>Window of the World</strong>
+              <span>Réplicas em miniatura dos grandes monumentos do mundo</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="icon">🎪</span>
+            <div>
+              <strong>Splendid China Folk Village</strong>
+              <span>Cultura das 56 etnias chinesas em um só lugar</span>
+            </div>
+          </div>
+        </div>
+
+        <h4 style="margin-top:1.5rem; margin-bottom:0.8rem; color:var(--deep); font-size:0.95rem;">Excursões imperdíveis a partir de Shenzhen</h4>
+        <div class="highlights">
+          <div class="highlight-item">
+            <span class="icon">🏮</span>
+            <div>
+              <strong>Hong Kong</strong>
+              <span>Metrô direto, ~40 min. Sem visto para brasileiros. Victoria Peak, Temple Street, dim sum</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="icon">🥟</span>
+            <div>
+              <strong>Guangzhou</strong>
+              <span>AVE em 30 min. Canton Tower, mercado de flores, Dim Sum autêntico</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="icon">🏝️</span>
+            <div>
+              <strong>Zhuhai</strong>
+              <span>Cidade costeira tranquila, ferry ou ônibus a partir de Shenzhen</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="icon">🎸</span>
+            <div>
+              <strong>Xiamen</strong>
+              <span>Voo doméstico ~1h. Ilha de Gulangyu, arquitetura colonial encantadora</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TIPS -->
+<div id="dicas" class="tips-bg">
+  <div class="tips-inner">
+    <h2 class="section-title">Dicas essenciais</h2>
+    <p class="section-sub">Tudo o que você precisa saber antes de embarcar</p>
+
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">🛂</div>
+        <h3>Documentação</h3>
+        <p><strong style="color:white;">EUA:</strong> Visto B1/B2<br/><strong style="color:white;">Austrália:</strong> ETA eletrônico (~AUD 20)<br/><strong style="color:white;">Coreia do Sul:</strong> Sem visto (até 90 dias)<br/><strong style="color:white;">China:</strong> Visto obrigatório — providencie com 3 sem. de antecedência</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">💰</div>
+        <h3>Moedas</h3>
+        <p>🇺🇸 USD · 🇦🇺 AUD · 🇰🇷 KRW (Won) · 🇨🇳 CNY (Yuan)<br/><br/>Na China, tenha WeChat Pay ou Alipay configurados — cartões internacionais funcionam mal no varejo.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📱</div>
+        <h3>Aplicativos</h3>
+        <p>✔ Naver Maps (Seoul)<br/>✔ Baidu Maps (China)<br/>✔ WeChat (China pagamentos)<br/>✔ Papago (tradutor KR/CN)<br/>✔ Klook (passeios com desconto)<br/>✔ Maps.me (offline)</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🌡️</div>
+        <h3>Clima</h3>
+        <p>🇺🇸 SF: ~18°C, nebuloso<br/>🇦🇺 Melbourne/Sydney: inverno, 10–15°C — <strong style="color:white;">leve casaco</strong><br/>🇰🇷 Seoul: quente e úmido (~28°C)<br/>🇨🇳 Shenzhen: verão tropical (~32°C)</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🛡️</div>
+        <h3>Seguro Viagem</h3>
+        <p>Contrate um seguro que cubra todos os países do roteiro, especialmente para EUA e Austrália, onde os custos médicos são altíssimos. Verifique cobertura para cancelamentos e extravio de bagagem.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📡</div>
+        <h3>Conectividade</h3>
+        <p>Considere um chip internacional ou eSIM global (ex.: Airalo). Na China, o Google, WhatsApp e Instagram são bloqueados — instale uma <strong style="color:white;">VPN antes de entrar no país</strong>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BUDGET -->
+<div id="orcamento">
+  <div class="section">
+    <h2 class="section-title">Orçamento estimado</h2>
+    <p class="section-sub">Estimativa por pessoa, em reais — baseada em hospedagem mid-range</p>
+
+    <div class="budget-grid">
+      <div class="budget-card" style="border-color: var(--sky);">
+        <div class="category">✈ Passagens aéreas</div>
+        <div class="amount">R$ 12–18k</div>
+      </div>
+      <div class="budget-card" style="border-color: var(--mint);">
+        <div class="category">🏨 Hospedagem (47 noites)</div>
+        <div class="amount">R$ 8–14k</div>
+      </div>
+      <div class="budget-card" style="border-color: var(--gold);">
+        <div class="category">🍜 Alimentação & transporte</div>
+        <div class="amount">R$ 6–10k</div>
+      </div>
+      <div class="budget-card" style="border-color: var(--coral);">
+        <div class="category">🎟️ Passeios & ingressos</div>
+        <div class="amount">R$ 2–4k</div>
+      </div>
+    </div>
+
+    <div class="budget-total">
+      <div class="label">Total estimado por pessoa</div>
+      <div class="total-amount">R$ 28.000 – R$ 46.000</div>
+      <div class="note">Valores aproximados em reais · Câmbio e sazonalidade podem impactar o total</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Roteiro preparado com carinho para uma <strong>aventura inesquecível</strong> · Julho–Agosto 2026</p>
+  <p style="margin-top:0.5rem;">São Paulo → San Francisco → Melbourne → Sydney → Seoul → Shenzhen → São Paulo</p>
+</footer>
+
+</body>
+</html>
